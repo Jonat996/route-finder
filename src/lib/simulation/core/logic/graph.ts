@@ -25,7 +25,8 @@ export class Graph {
   }
 
   getEdge(source: string, destination: string): Edge | undefined {
-    return this.edges.get(`${source}-${destination}`);
+    // Note: This retrieval is unidirectional. For bidirectional graphs, you might need to check for destination-source as well.
+    return Array.from(this.edges.values()).find(e => e.source === source && e.destination === destination);
   }
 
   getNode(id: string): Node | undefined {
