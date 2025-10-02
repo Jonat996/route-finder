@@ -76,7 +76,10 @@ export const MapCanvas: FC<MapCanvasProps> = ({ graph, agents, paths, simulation
 
     // Highlight found paths
     ctx.lineWidth = 2.5;
-    const pathColors = ['#87CEEB', '#6495ED', '#4682B4', '#5F9EA0'];
+    const pathColors = [
+      '#FF6347', '#4682B4', '#32CD32', '#FFD700', '#6A5ACD',
+      '#FF69B4', '#00CED1', '#FF4500', '#2E8B57', '#9932CC'
+    ];
     paths.forEach((path, i) => {
       ctx.strokeStyle = pathColors[i % pathColors.length];
       path.forEach(edge => {
