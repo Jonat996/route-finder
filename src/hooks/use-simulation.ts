@@ -9,7 +9,7 @@ import { Graph } from '@/lib/simulation/core/logic/graph';
 import { SimulationEngine } from '@/lib/simulation/core/logic/simulation-engine';
 import { BaseWeightStrategy } from '@/lib/simulation/core/logic/weight-strategy';
 import { parseCsvToGraph } from '@/lib/simulation/utils/csv-parser';
-import { useToast } from '@/components/ui/use-toast';
+import { useToast } from '@/hooks/use-toast';
 
 interface SimulationHookState {
   graph: Graph | null;
