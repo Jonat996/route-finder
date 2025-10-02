@@ -1,3 +1,5 @@
+'use client';
+
 import Papa from 'papaparse';
 import { Graph } from '../core/logic/graph';
 import type { Node, Edge } from '../core/models';
@@ -15,9 +17,13 @@ export const parseCsvToGraph = (
       skipEmptyLines: true,
       complete: (results) => {
         if (results.errors.length) {
-          return reject(
-            new Error(`CSV parsing error: ${results.errors[0].message}`)
-          );
+          const error = results.errors[0];
+          // Ignore empty rows, but reject others
+          if (error.code === 'TooFewFields' && error.row === results.data.length) {
+            // This is likely the last empty line, safe to ignore.
+          } else {
+            return reject(new Error(`CSV parsing error on row ${error.row}: ${error.message}`));
+          }
         }
 
         const graph = new Graph();
@@ -38,12 +44,14 @@ export const parseCsvToGraph = (
         results.data.forEach((row) => {
           const calle = getHeader(row, ['calle', 'source']);
           if (calle) {
-            // Handles cases like 'A - B', 'A-B', etc.
-            const parts = calle.split('-').map(p => p.trim()).filter(p => p.length > 0);
+            const parts = calle.split('-').map(p => p.trim()).filter(p => p);
             if (parts.length === 2) {
               const [source, destination] = parts;
               nodeSet.add(source);
               nodeSet.add(destination);
+            } else if (parts.length === 1 && parts[0]) {
+              // Handle single-node entries if necessary, maybe just add to set
+              nodeSet.add(parts[0]);
             } else {
                  console.warn('Skipping malformed street definition:', calle);
             }
@@ -52,7 +60,6 @@ export const parseCsvToGraph = (
 
         const nodes: Node[] = Array.from(nodeSet).map((id) => ({
           id,
-          // Randomly position nodes for visualization
           x: Math.random() * 1000,
           y: Math.random() * 600,
         }));
@@ -66,9 +73,9 @@ export const parseCsvToGraph = (
           const penaltyStr = getHeader(row, ['penalización', 'penalty_s']);
 
            if (calle && distanceStr && speedStr && penaltyStr) {
-                const parts = calle.split('-').map(p => p.trim()).filter(p => p.length > 0);
+                const parts = calle.split('-').map(p => p.trim()).filter(p => p);
                 if (parts.length !== 2) {
-                    return; // Already warned about this
+                    return; // Already warned or is a single node
                 }
                 const [source, destination] = parts;
 
@@ -81,19 +88,28 @@ export const parseCsvToGraph = (
                     return;
                 }
 
-                // peso_minutos = distancia_m / (velocidad_km_h * 1000/60) + penalizacion_seg / 60
                 const travelTimeMin = distance / ((speed * 1000) / 60);
                 const penaltyMin = penalty / 60;
                 const baseWeight = travelTimeMin + penaltyMin;
 
-                const edge: Edge = {
+                // Add edge in both directions
+                const edge1: Edge = {
                     id: `${source}-${destination}`,
                     source: source,
                     destination: destination,
                     distance,
                     baseWeight,
                 };
-                graph.addEdge(edge);
+                graph.addEdge(edge1);
+
+                const edge2: Edge = {
+                    id: `${destination}-${source}`,
+                    source: destination,
+                    destination: source,
+                    distance,
+                    baseWeight,
+                };
+                graph.addEdge(edge2);
            }
         });
 
