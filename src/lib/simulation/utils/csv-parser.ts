@@ -3,11 +3,7 @@ import { Graph } from '../core/logic/graph';
 import type { Node, Edge } from '../core/models';
 
 interface CsvRow {
-  source: string;
-  destination: string;
-  distance_m: string;
-  speed_kmh: string;
-  penalty_s: string;
+  [key: string]: string;
 }
 
 export const parseCsvToGraph = (
@@ -26,28 +22,24 @@ export const parseCsvToGraph = (
 
         const graph = new Graph();
         const nodeSet = new Set<string>();
-        const edges: Omit<Edge, 'id' | 'baseWeight'>[] = [];
+
+        const getHeader = (row: CsvRow, possibleHeaders: string[]): string | undefined => {
+          for(const header of possibleHeaders) {
+            if(row[header] !== undefined) return row[header];
+          }
+          return undefined;
+        }
 
         results.data.forEach((row) => {
-          if (row.source && row.destination) {
-            nodeSet.add(row.source);
-            nodeSet.add(row.destination);
-            
-            const distance = parseFloat(row.distance_m);
-            const speed = parseFloat(row.speed_kmh);
-            const penalty = parseFloat(row.penalty_s);
-            
-            if (isNaN(distance) || isNaN(speed) || isNaN(penalty)) {
-                // skip invalid rows
-                console.warn("Skipping invalid CSV row:", row);
-                return;
-            }
+          const source = getHeader(row, ['source', 'calle']);
+          const destination = getHeader(row, ['destination', 'calle']);
+          const distanceStr = getHeader(row, ['distance_m', 'distancia']);
+          const speedStr = getHeader(row, ['speed_kmh', 'velocidad']);
+          const penaltyStr = getHeader(row, ['penalty_s', 'penalización']);
 
-            edges.push({
-              source: row.source,
-              destination: row.destination,
-              distance,
-            });
+          if (source && destination) {
+            nodeSet.add(source);
+            nodeSet.add(destination);
           }
         });
 
@@ -61,12 +53,19 @@ export const parseCsvToGraph = (
         nodes.forEach((node) => graph.addNode(node));
 
         results.data.forEach((row) => {
-           if (row.source && row.destination) {
-                const distance = parseFloat(row.distance_m);
-                const speed = parseFloat(row.speed_kmh);
-                const penalty = parseFloat(row.penalty_s);
+          const source = getHeader(row, ['source', 'calle']);
+          const destination = getHeader(row, ['destination', 'calle']);
+          const distanceStr = getHeader(row, ['distance_m', 'distancia']);
+          const speedStr = getHeader(row, ['speed_kmh', 'velocidad']);
+          const penaltyStr = getHeader(row, ['penalty_s', 'penalización']);
+
+           if (source && destination && distanceStr && speedStr && penaltyStr) {
+                const distance = parseFloat(distanceStr);
+                const speed = parseFloat(speedStr);
+                const penalty = parseFloat(penaltyStr);
                 
                 if (isNaN(distance) || isNaN(speed) || isNaN(penalty)) {
+                    console.warn("Skipping invalid CSV row:", row);
                     return;
                 }
 
@@ -76,9 +75,9 @@ export const parseCsvToGraph = (
                 const baseWeight = travelTimeMin + penaltyMin;
 
                 const edge: Edge = {
-                    id: `${row.source}-${row.destination}`,
-                    source: row.source,
-                    destination: row.destination,
+                    id: `${source}-${destination}`,
+                    source: source,
+                    destination: destination,
                     distance,
                     baseWeight,
                 };
