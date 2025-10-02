@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useRef, useCallback, useEffect } from 'react';
 import type {
   Node,
@@ -43,7 +45,7 @@ export const useSimulation = () => {
   const lastUpdateTime = useRef<number>(0);
 
   useEffect(() => {
-    workerRef.current = new Worker('/pathfinder.worker.js');
+    workerRef.current = new Worker(new URL('@/lib/simulation/workers/pathfinder.worker.ts', import.meta.url));
 
     workerRef.current.onmessage = (e) => {
       const { success, paths, error } = e.data;
@@ -152,7 +154,7 @@ export const useSimulation = () => {
     lastUpdateTime.current = timestamp;
 
     if (simulationEngineRef.current) {
-        const updatedAgents = simulationEngineRef.current.update(deltaTime * 60); // multiply to simulate minutes
+        const updatedAgents = simulationEngineRef.current.update(deltaTime); // 1 real second = 1 simulation minute
         setState(s => ({ ...s, agents: updatedAgents }));
 
         const allFinished = updatedAgents.every(a => a.isFinished);
