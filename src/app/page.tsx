@@ -20,7 +20,7 @@ const SimulationPage: FC = () => {
   } = useSimulation();
 
   return (
-    <div className="flex h-screen w-full flex-col bg-background font-body">
+    <div className="flex min-h-screen w-full flex-col bg-background font-body">
        <header className="flex h-16 items-center justify-between border-b bg-card px-4 md:px-6">
         <div className="flex items-center gap-2">
           <svg
@@ -52,7 +52,7 @@ const SimulationPage: FC = () => {
           </a>
         </Button>
       </header>
-      <main className="flex flex-1 flex-col gap-4 overflow-hidden p-4 md:flex-row md:gap-6 md:p-6">
+      <main className="flex flex-1 flex-col gap-4 p-4 md:flex-row md:gap-6 md:p-6">
         <div className="w-full md:w-1/3 lg:w-1/4 xl:w-1/5">
           <ControlPanel
             nodes={state.nodes}
@@ -65,7 +65,7 @@ const SimulationPage: FC = () => {
             onReset={reset}
           />
         </div>
-        <div className="flex flex-1 flex-col gap-4 overflow-hidden md:gap-6">
+        <div className="flex flex-1 flex-col gap-4 md:gap-6">
           <div className="flex-1">
             <MapCanvas
               graph={state.graph}
@@ -74,7 +74,7 @@ const SimulationPage: FC = () => {
               simulationState={state.simulationState}
             />
           </div>
-          <div className="h-1/3">
+          <div className="h-1/3 min-h-[200px]">
             <ResultsPanel agents={state.agents} />
           </div>
         </div>

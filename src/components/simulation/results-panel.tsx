@@ -38,8 +38,8 @@ export const ResultsPanel: FC<ResultsPanelProps> = ({ agents }) => {
           Simulation results for each agent.
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex-1 p-0">
-        <ScrollArea className="h-full">
+      <CardContent className="flex-1 p-0 relative">
+        <ScrollArea className="absolute h-full w-full">
           <Table>
             <TableHeader className='sticky top-0 bg-card'>
               <TableRow>
