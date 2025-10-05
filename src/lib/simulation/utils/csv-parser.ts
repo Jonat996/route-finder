@@ -108,7 +108,7 @@ const nodeCoordinates: Record<string, { x: number; y: number }> = {
   'Caribe y coco': { x: 300, y: 380 },
   'F1': { x: 300, y: 500 },
   'U1': { x: 300, y: 680 },
-  'C2': { x_: 300, y: 750 },
+  'C2': { x: 300, y: 750 },
   'Librería la 16': { x: 300, y: 880 },
 
   // Carrera 10
