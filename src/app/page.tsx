@@ -72,6 +72,7 @@ const SimulationPage: FC = () => {
               agents={state.agents}
               paths={state.paths}
               simulationState={state.simulationState}
+              destinationNodeId={state.destination}
             />
           </div>
           <div className="h-1/3 min-h-[200px]">

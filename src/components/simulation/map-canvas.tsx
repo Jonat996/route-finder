@@ -4,21 +4,35 @@ import { useRef, useEffect, type FC } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Graph } from '@/lib/simulation/core/logic/graph';
 import type { Agent, Edge, SimulationState } from '@/lib/simulation/core/models';
-import { MapIcon } from 'lucide-react';
+import { MapIcon, MapPin } from 'lucide-react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 interface MapCanvasProps {
   graph: Graph | null;
   agents: Agent[];
   paths: Edge[][];
   simulationState: SimulationState;
+  destinationNodeId: string | null;
 }
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-export const MapCanvas: FC<MapCanvasProps> = ({ graph, agents, paths, simulationState }) => {
+const destinationIconSvg = encodeURIComponent(renderToStaticMarkup(
+    <MapPin className="text-red-500" fill="currentColor" stroke="white" strokeWidth={1} />
+));
+
+export const MapCanvas: FC<MapCanvasProps> = ({ graph, agents, paths, simulationState, destinationNodeId }) => {
   const staticCanvasRef = useRef<HTMLCanvasElement>(null);
   const dynamicCanvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const destinationIconRef = useRef<HTMLImageElement | null>(null);
+
+  // Initialize destination icon only on the client side
+  useEffect(() => {
+    const icon = new Image(24, 24);
+    icon.src = `data:image/svg+xml;charset=utf-8,${destinationIconSvg}`;
+    destinationIconRef.current = icon;
+  }, []);
 
   // Draw the static graph (nodes and edges)
   useEffect(() => {
@@ -113,7 +127,27 @@ export const MapCanvas: FC<MapCanvasProps> = ({ graph, agents, paths, simulation
       ctx.fillText(node.id, x, y - 8);
     });
 
-  }, [graph, paths]);
+    // Draw destination icon
+    const drawDestinationIcon = () => {
+        const destinationIcon = destinationIconRef.current;
+        if (destinationNodeId && destinationIcon) {
+            const destNode = graph.getNode(destinationNodeId);
+            if (destNode) {
+                const { x, y } = transformPos(destNode.x, destNode.y);
+                ctx.drawImage(destinationIcon, x - 12, y - 24);
+            }
+        }
+    };
+    
+    const destinationIcon = destinationIconRef.current;
+    if (destinationIcon?.complete) {
+        drawDestinationIcon();
+    } else if (destinationIcon) {
+        destinationIcon.onload = drawDestinationIcon;
+    }
+
+
+  }, [graph, paths, destinationNodeId]);
 
   // Animate agents on the dynamic canvas
   useEffect(() => {

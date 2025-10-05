@@ -20,6 +20,8 @@ interface SimulationHookState {
   paths: Edge[][];
   simulationState: SimulationState;
   isLoading: boolean;
+  origin: string | null;
+  destination: string | null;
 }
 
 const initialState: SimulationHookState = {
@@ -29,6 +31,8 @@ const initialState: SimulationHookState = {
   paths: [],
   simulationState: 'idle',
   isLoading: false,
+  origin: null,
+  destination: null,
 };
 
 const agentColors = [
@@ -122,7 +126,7 @@ export const useSimulation = () => {
       agentCount: number;
     }) => {
       if (!state.graph) return;
-      setState((s) => ({ ...s, isLoading: true, simulationState: 'idle' }));
+      setState((s) => ({ ...s, isLoading: true, simulationState: 'idle', origin, destination }));
 
       const agents: Agent[] = Array.from({ length: agentCount }, (_, i) => ({
         id: i,
