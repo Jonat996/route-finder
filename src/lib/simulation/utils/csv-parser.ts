@@ -9,67 +9,98 @@ interface CsvRow {
 }
 
 const getHeader = (row: CsvRow, possibleHeaders: string[]): string | undefined => {
-  for (const header of possibleHeaders) {
-    if (Object.prototype.hasOwnProperty.call(row, header)) {
-      return row[header];
-    }
-  }
-  // Try case-insensitive and trim
-  for (const key in row) {
-    const trimmedKey = key.trim();
     for (const header of possibleHeaders) {
-      if (trimmedKey.toLowerCase() === header.toLowerCase()) {
-        return row[key];
+      if (Object.prototype.hasOwnProperty.call(row, header)) {
+        return row[header];
       }
     }
-  }
-  return undefined;
+    // Try case-insensitive and trim
+    for (const key in row) {
+        const trimmedKey = key.trim();
+        for (const header of possibleHeaders) {
+            if (trimmedKey.toLowerCase() === header.toLowerCase()) {
+                return row[key];
+            }
+        }
+    }
+    return undefined;
 };
 
+// Force-Directed Layout Algorithm
 const runLayoutAlgorithm = (graph: Graph): Map<string, { x: number; y: number }> => {
   const positions = new Map<string, { x: number; y: number }>();
-  const nodes = Array.from(graph.nodes.keys());
+  const velocities = new Map<string, { x: number; y: number }>();
+  const nodes = Array.from(graph.nodes.values());
+
+  const width = 800;
+  const height = 600;
   
-  // 1. Initial random placement
-  nodes.forEach(nodeId => {
-    positions.set(nodeId, { x: Math.random() * 800, y: Math.random() * 600 });
+  // 1. Initial random placement & velocities
+  nodes.forEach(node => {
+    positions.set(node.id, { x: Math.random() * width, y: Math.random() * height });
+    velocities.set(node.id, { x: 0, y: 0 });
   });
 
-  // 2. Iteratively adjust positions (Force-directed layout, simplified for grid)
-  const iterations = 100; 
+  const iterations = 150;
+  const k_r = 50000; // Repulsion strength
+  const k_a = 0.05;   // Attraction strength (spring)
+  const damping = 0.85; // Damping factor to prevent oscillation
+
   for (let i = 0; i < iterations; i++) {
-    nodes.forEach(nodeId => {
-      const pos = positions.get(nodeId)!;
-      let avgX = 0;
-      let avgY = 0;
-      let xCount = 0;
-      let yCount = 0;
+    // Calculate repulsive forces
+    for (const node1 of nodes) {
+      for (const node2 of nodes) {
+        if (node1.id === node2.id) continue;
 
-      const neighbors = graph.adj.get(nodeId) || [];
-      neighbors.forEach(neighborId => {
-        const neighborPos = positions.get(neighborId)!;
-        const dx = Math.abs(pos.x - neighborPos.x);
-        const dy = Math.abs(pos.y - neighborPos.y);
+        const pos1 = positions.get(node1.id)!;
+        const pos2 = positions.get(node2.id)!;
+        
+        const dx = pos1.x - pos2.x;
+        const dy = pos1.y - pos2.y;
+        const distance = Math.sqrt(dx * dx + dy * dy) || 1;
 
-        // Attract to average x for vertical neighbors, and average y for horizontal neighbors
-        if (dy > dx) { // More vertical connection
-          avgX += neighborPos.x;
-          xCount++;
-        } else { // More horizontal connection
-          avgY += neighborPos.y;
-          yCount++;
-        }
-      });
-
-      if (xCount > 0) {
-        pos.x = (pos.x + avgX / xCount) / 2; // Move towards average
+        const force = k_r / (distance * distance);
+        
+        const vel1 = velocities.get(node1.id)!;
+        vel1.x += (dx / distance) * force;
+        vel1.y += (dy / distance) * force;
       }
-      if (yCount > 0) {
-        pos.y = (pos.y + avgY / yCount) / 2; // Move towards average
-      }
+    }
+
+    // Calculate attractive forces (springs)
+    for (const edge of graph.edges.values()) {
+        const sourcePos = positions.get(edge.source)!;
+        const destPos = positions.get(edge.destination)!;
+
+        const dx = destPos.x - sourcePos.x;
+        const dy = destPos.y - sourcePos.y;
+
+        const force = k_a;
+        
+        const sourceVel = velocities.get(edge.source)!;
+        const destVel = velocities.get(edge.destination)!;
+
+        sourceVel.x += dx * force;
+        sourceVel.y += dy * force;
+        destVel.x -= dx * force;
+        destVel.y -= dy * force;
+    }
+    
+    // Update positions based on velocity
+    for (const node of nodes) {
+      const pos = positions.get(node.id)!;
+      const vel = velocities.get(node.id)!;
+
+      vel.x *= damping;
+      vel.y *= damping;
+
+      pos.x += vel.x;
+      pos.y += vel.y;
       
-      positions.set(nodeId, pos);
-    });
+      // Boundary check
+      pos.x = Math.max(0, Math.min(width, pos.x));
+      pos.y = Math.max(0, Math.min(height, pos.y));
+    }
   }
   
   return positions;
