@@ -9,95 +9,160 @@ interface CsvRow {
 }
 
 const nodeCoordinates: Record<string, { x: number; y: number }> = {
-  'MUSEO MASONICO': { x: 450, y: 50 },
-  'SAN DIEGO': { x: 500, y: 70 },
-  'A2': { x: 550, y: 90 },
-  'E1': { x: 400, y: 150 },
-  'G2': { x: 460, y: 130 },
-  'X1': { x: 470, y: 180 },
-  'Z1': { x: 380, y: 120 },
-  'Y1': { x: 410, y: 130 },
-  'Q': { x: 420, y: 200 },
-  'R1': { x: 450, y: 230 },
-  'Q1': { x: 480, y: 260 },
-  'M2': { x: 580, y: 200 },
-  'A': { x: 620, y: 220 },
-  'LIBRO CAFE EL QUIJOTE': { x: 500, y: 300 },
-  'W1': { x: 490, y: 290 },
-  'N1': { x: 600, y: 320 },
-  'F2': { x: 520, y: 340 },
-  'P1': { x: 590, y: 380 },
-  'T1': { x: 620, y: 420 },
-  'Ñ1': { x: 650, y: 450 },
-  'O1': { x: 680, y: 480 },
-  'LAS AGUAS': { x: 550, y: 460 },
-  'B': { x: 530, y: 400 },
-  'E2': { x: 540, y: 430 },
-  'H': { x: 520, y: 440 },
-  'J1': { x: 500, y: 480 },
-  'I1': { x: 570, y: 500 },
-  'L2': { x: 580, y: 440 },
-  'B2': { x: 590, y: 520 },
-  'U1': { x: 630, y: 510 },
-  'K2': { x: 600, y: 550 },
-  'LAS NIEVES': { x: 620, y: 580 },
-  'C2': { x: 550, y: 570 },
-  'A1': { x: 520, y: 590 },
-  'H2': { x: 530, y: 620 },
-  'I2': { x: 540, y: 650 },
-  'G1': { x: 500, y: 670 },
-  'J2': { x: 510, y: 640 },
-  'M': { x: 480, y: 630 },
-  'T': { x: 460, y: 610 },
-  'U': { x: 440, y: 590 },
-  'V': { x: 420, y: 570 },
-  'B1': { x: 490, y: 580 },
-  'C1': { x: 480, y: 560 },
-  'J': { x: 470, y: 530 },
-  'K': { x: 450, y: 550 },
-  'S': { x: 460, y: 510 },
-  'D2': { x: 500, y: 540 },
-  'PUNTO BURGER': { x: 250, y: 300 },
-  'S1': { x: 350, y: 280 },
-  'UNIVERSIDADES': { x: 150, y: 200 },
-  'X': { x: 300, y: 220 },
-  'UTADEO': { x: 180, y: 350 },
-  'M1': { x: 280, y: 360 },
-  'Y': { x: 290, y: 390 },
-  'R': { x: 380, y: 380 },
-  'K1': { x: 400, y: 420 },
-  'F1': { x: 460, y: 390 },
-  'L1': { x: 350, y: 410 },
-  'C': { x: 400, y: 450 },
-  'D': { x: 320, y: 440 },
-  'D1': { x: 300, y: 480 },
-  'W': { x: 250, y: 490 },
-  'L': { x: 280, y: 520 },
-  'P': { x: 300, y: 540 },
-  'Z': { x: 320, y: 560 },
-  'E': { x: 150, y: 420 },
-  'F': { x: 100, y: 380 },
-  'O': { x: 180, y: 450 },
-  'N': { x: 120, y: 520 },
+  // Carrera 3 & Calle 22 area
+  'Estación universidades': { x: 900, y: 300 },
+  'M': { x: 800, y: 110 },
+  'N': { x: 800, y: 150 },
+  'O': { x: 850, y: 200 },
+  'W': { x: 850, y: 280 },
+  'C1': { x: 800, y: 380 },
+  'D1': { x: 850, y: 400 },
+  'M1': { x: 880, y: 550 },
+  'Estación Las aguas': { x: 900, y: 580 },
+  'R1': { x: 800, y: 600 },
+  'Dominó': { x: 830, y: 620 },
+  'Rincón cubano': { x: 800, y: 650 },
+  'Y1': { x: 780, y: 700 },
+  'Pastelería Monserrat': { x: 850, y: 720 },
+  'Z1': { x: 830, y: 740 },
+  'O1QS': { x: 800, y: 780 },
+  'G2': { x: 820, y: 800 },
+  'A2': { x: 850, y: 820 },
+  'Parque de los periodistas': { x: 880, y: 840 },
+  'M2': { x: 800, y: 880 },
+
+  // Carrera 4 & Calle 19 area
+  'Papas. o miedo': { x: 700, y: 220 },
+  'V': { x: 700, y: 300 },
+  'Beer pong': { x: 700, y: 330 },
+  'Café Freddie': { x: 700, y: 380 },
+  'Galería 419': { x: 700, y: 430 },
+  'Punto burguer': { x: 700, y: 480 },
+  'Beer capital': { x: 700, y: 530 },
+  'L1': { x: 700, y: 550 },
+  'Libro café el Quijote': { x: 700, y: 630 },
+  'Quebracanto': { x: 700, y: 700 },
+  'Teatro ECCI': { x: 700, y: 750 },
+  'Café Matuca': { x: 700, y: 800 },
+  'Don Benitez': { x: 700, y: 850 },
+  'L2': { x: 700, y: 920 },
+
+  // Carrera 5
+  'P': { x: 600, y: 200 },
+  'Candy gomas': { x: 600, y: 230 },
+  'Tienda rock': { x: 600, y: 330 },
+  'Capital games': { x: 600, y: 380 },
+  'B1': { x: 600, y: 420 },
+  'Café Quindío': { x: 600, y: 480 },
+  'K1': { x: 600, y: 550 },
+  'Q1': { x: 600, y: 600 },
+  'X1': { x: 600, y: 680 },
+  'F2': { x: 600, y: 780 },
+  'Museo de la esmeralda': { x: 600, y: 880 },
+  
+  // Carrera 7
+  'E': { x: 500, y: 50 },
+  'Entrada M2': { x: 500, y: 80 },
+  'Museo del mar': { x: 500, y: 120 },
+  'Universidad Jorge Tadeo Lozano': { x: 500, y: 150 },
+  'Entrada M7A': { x: 500, y: 200 },
+  'U': { x: 500, y: 280 },
+  'El Mexican': { x: 500, y: 350 },
+  'Iglesia nuestra señora de las nieves': { x: 500, y: 430 },
+  'A1': { x: 500, y: 460 },
+  "McDonald's": { x: 500, y: 520 },
+  'P1': { x: 500, y: 580 },
+  'Son rumbero': { x: 500, y: 630 },
+  'El septimazo': { x: 500, y: 680 },
+  'Museo Masónico Colombiano': { x: 500, y: 730 },
+  'Ramen station': { x: 500, y: 780 },
+  'E2': { x: 500, y: 850 },
+  'K2': { x: 500, y: 950 },
+
+  // Carrera 8
+  'D': { x: 400, y: 50 },
+  'Desprestigiosa': { x: 400, y: 80 },
+  'K': { x: 400, y: 180 },
+  'Teatro México': { x: 400, y: 220 },
+  'T': { x: 400, y: 300 },
+  'Plaza de la nieves': { x: 400, y: 400 },
+  'Z': { x: 400, y: 430 },
+  'G1': { x: 400, y: 480 },
+  'I1': { x: 400, y: 520 },
+  'J1': { x: 400, y: 550 },
+  'O1': { x: 400, y: 600 },
+  'V1': { x: 400, y: 650 },
+  'W1': { x: 400, y: 690 },
+  'KFC': { x: 400, y: 710 },
+  'D2': { x: 400, y: 780 },
+  'J2': { x: 400, y: 920 },
+
+  // Carrera 9
+  'C': { x: 300, y: 80 },
+  'Auditorio mayor': { x: 300, y: 100 },
+  'J': { x: 300, y: 200 },
+  'Pastelería florida': { x: 300, y: 240 },
+  'Café el cometa': { x: 300, y: 260 },
+  'Club de ajedrez': { x: 300, y: 280 },
+  'S': { x: 300, y: 320 },
+  'Caribe y coco': { x: 300, y: 380 },
+  'F1': { x: 300, y: 500 },
+  'U1': { x: 300, y: 680 },
+  'C2': { x_: 300, y: 750 },
+  'Librería la 16': { x: 300, y: 880 },
+
+  // Carrera 10
+  'B': { x: 200, y: 80 },
+  'Centro comercial multiseptima': { x: 200, y: 100 },
+  'Teatro Eliece Gaitan': { x: 200, y: 120 },
+  'H': { x: 200, y: 180 },
+  'Tienda musical': { x: 200, y: 220 },
+  'Q': { x: 200, y: 250 },
+  'R': { x: 200, y: 280 },
+  'X': { x: 200, y: 350 },
+  'Y': { x: 200, y: 380 },
+  'Casino': { x: 200, y: 450 },
+  'gana gana': { x: 200, y: 480 },
+  'E1': { x: 200, y: 500 },
+  'Estación las nieves': { x: 200, y: 550 },
+  'T1': { x: 200, y: 650 },
+  'Broadway casino': { x: 200, y: 720 },
+  'B2': { x: 200, y: 750 },
+  'H2': { x: 200, y: 850 },
+  'Librería Adonay': { x: 200, y: 880 },
+
+  // Carrera 11
+  'A': { x: 100, y: 80 },
+  'Estación San Diego': { x: 100, y: 100 },
+  'G': { x: 100, y: 180 },
+
+  // For nodes not in image, put them off to the side.
+  'UTADEO': { x: 1000, y: 150 },
+  'PUNTO BURGER': { x: 1000, y: 200 },
+  'LAS NIEVES': { x: 1000, y: 250 },
+  'SAN DIEGO': { x: 1000, y: 300 },
+  'MUSEO MASONICO': { x: 1000, y: 350 },
+  'UNIVERSIDADES': { x: 1000, y: 400 },
+  'LIBRO CAFE EL QUIJOTE': { x: 1000, y: 450 },
+  'LAS AGUAS': { x: 1000, y: 500 },
+
+  // Fallback for any other nodes
+  'Default': {x: 0, y: 0},
 };
 
-const getHeader = (row: CsvRow, possibleHeaders: string[]): string | undefined => {
-  for (const header of possibleHeaders) {
-    if (Object.prototype.hasOwnProperty.call(row, header)) {
-      return row[header];
+
+const getHeaderValue = (row: CsvRow, possibleHeaders: string[]): string | undefined => {
+    for (const header of possibleHeaders) {
+        const lowerHeader = header.toLowerCase();
+        for (const key in row) {
+            if (Object.prototype.hasOwnProperty.call(row, key) && key.trim().toLowerCase() === lowerHeader) {
+                return row[key];
+            }
+        }
     }
-  }
-  const rowKeys = Object.keys(row);
-  for (const header of possibleHeaders) {
-    const lowerHeader = header.toLowerCase();
-    for (const key of rowKeys) {
-      if (key.trim().toLowerCase() === lowerHeader) {
-        return row[key];
-      }
-    }
-  }
-  return undefined;
+    return undefined;
 };
+
 
 // Force-Directed Layout Algorithm (Hybrid Approach)
 const runLayoutAlgorithm = (graph: Graph): Map<string, { x: number; y: number }> => {
@@ -105,24 +170,25 @@ const runLayoutAlgorithm = (graph: Graph): Map<string, { x: number; y: number }>
   const velocities = new Map<string, { x: number; y: number }>();
   const nodes = Array.from(graph.nodes.values());
 
-  const width = 800;
-  const height = 800;
+  const width = 1000;
+  const height = 1000;
   
   // 1. Initial placement from predefined coordinates or random
   nodes.forEach(node => {
-    const predefinedPos = nodeCoordinates[node.id];
+    const predefinedPos = nodeCoordinates[node.id.trim()] || nodeCoordinates[node.id.trim().replace(/\s+/g, ' ')] || nodeCoordinates['Default'];
     if (predefinedPos) {
       positions.set(node.id, { x: predefinedPos.x, y: predefinedPos.y });
     } else {
+      console.warn(`No predefined coordinates for node: ${node.id}`);
       positions.set(node.id, { x: Math.random() * width, y: Math.random() * height });
     }
     velocities.set(node.id, { x: 0, y: 0 });
   });
 
-  const iterations = 50; // Fewer iterations needed as we have a good starting point
-  const k_r = 10000; // Repulsion strength
-  const k_a = 0.03;   // Attraction strength (spring)
-  const damping = 0.75; // Damping factor
+  const iterations = 30; 
+  const k_r = 1500; // Repulsion strength - increased slightly
+  const k_a = 0.05;   // Attraction strength (spring) - increased slightly
+  const damping = 0.7; // Damping factor
 
   for (let i = 0; i < iterations; i++) {
     // Calculate repulsive forces
@@ -152,16 +218,21 @@ const runLayoutAlgorithm = (graph: Graph): Map<string, { x: number; y: number }>
 
         const dx = destPos.x - sourcePos.x;
         const dy = destPos.y - sourcePos.y;
-
-        const force = k_a;
+        
+        // Let ideal distance be based on edge weight
+        const idealDistance = edge.baseWeight * 10; 
+        const distance = Math.sqrt(dx*dx + dy*dy) || 1;
+        
+        const displacement = distance - idealDistance;
+        const force = k_a * displacement;
         
         const sourceVel = velocities.get(edge.source)!;
         const destVel = velocities.get(edge.destination)!;
 
-        sourceVel.x += dx * force;
-        sourceVel.y += dy * force;
-        destVel.x -= dx * force;
-        destVel.y -= dy * force;
+        sourceVel.x += (dx / distance) * force;
+        sourceVel.y += (dy / distance) * force;
+        destVel.x -= (dx / distance) * force;
+        destVel.y -= (dy / distance) * force;
     }
     
     // Update positions based on velocity
@@ -174,6 +245,10 @@ const runLayoutAlgorithm = (graph: Graph): Map<string, { x: number; y: number }>
 
       pos.x += vel.x;
       pos.y += vel.y;
+      
+      // Boundary check
+      pos.x = Math.max(50, Math.min(width - 50, pos.x));
+      pos.y = Math.max(50, Math.min(height - 50, pos.y));
     }
   }
   
@@ -188,22 +263,23 @@ export const parseCsvToGraph = async (
     Papa.parse<CsvRow>(csvContent, {
       header: true,
       skipEmptyLines: true,
+      transformHeader: header => header.trim().toLowerCase(),
       complete: (results) => {
         try {
           const graph = new Graph();
           const nodesSet = new Set<string>();
 
           const rows = results.data.filter(row => {
-            const calleValue = getHeader(row, ['calle', 'Calle']);
+            const calleValue = row['calle'];
             return calleValue && calleValue.trim() !== '';
           });
 
           // First pass: collect all unique node names
           for (const row of rows) {
-             const calle = getHeader(row, ['calle', 'Calle']);
+             const calle = row['calle'];
             if (!calle) continue;
 
-            const parts = calle.split('-').map(p => p.trim());
+            const parts = calle.split('-').map(p => p.trim().replace(/\s+/g, ' '));
             if (parts.length === 2) {
               const [source, destination] = parts;
               if (source) nodesSet.add(source);
@@ -219,17 +295,17 @@ export const parseCsvToGraph = async (
 
           // Second pass: create edges
           for (const row of rows) {
-            const calle = getHeader(row, ['calle', 'Calle']);
+            const calle = row['calle'];
             if (!calle) continue;
 
-            const parts = calle.split('-').map(p => p.trim());
+            const parts = calle.split('-').map(p => p.trim().replace(/\s+/g, ' '));
             if (parts.length !== 2) continue;
 
-            const [source, destination] = parts;
+            let [source, destination] = parts;
             
-            const distanciaStr = getHeader(row, ['distancia', 'Distancia']);
-            const velocidadStr = getHeader(row, ['velocidad', 'Velocidad']);
-            const penalizacionStr = getHeader(row, ['penalización', 'Penalizacion', 'penalizacion']);
+            const distanciaStr = getHeaderValue(row, ['distancia']);
+            const velocidadStr = getHeaderValue(row, ['velocidad']);
+            const penalizacionStr = getHeaderValue(row, ['penalización', 'penalizacion']);
 
             const distance = parseFloat(distanciaStr?.replace(',', '.') || '0');
             const speed = parseFloat(velocidadStr?.replace(',', '.') || '4.5'); // Default speed if not specified
